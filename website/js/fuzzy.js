@@ -1,10 +1,20 @@
 
-/* =========================================
-   MAINTAI - FUZZY LOGIC V2
-   Flask API Integration
-========================================= */
+// ======================================================
+// MAINTAI - FUZZY LOGIC V2
+// LOCAL + CLOUD API CONFIGURATION
+// ======================================================
 
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = (
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1"
+)
+    ? "http://127.0.0.1:5000"
+    : "https://maintenanceai-predictive.onrender.com";
+
+
+// ======================================================
+// DOM ELEMENTS
+// ======================================================
 
 const fuzzyForm = document.getElementById("fuzzyForm");
 
@@ -17,9 +27,9 @@ const apiStatus = document.getElementById("apiStatus");
 const resultSection = document.getElementById("result");
 
 
-/* =========================================
-   STATUS CLASS
-========================================= */
+// ======================================================
+// STATUS CLASS
+// ======================================================
 
 function getStatusClass(status) {
 
@@ -31,13 +41,12 @@ function getStatusClass(status) {
     };
 
     return classes[status] || "";
-
 }
 
 
-/* =========================================
-   RISK COLOR
-========================================= */
+// ======================================================
+// RISK COLOR
+// ======================================================
 
 function getRiskColor(status) {
 
@@ -49,13 +58,12 @@ function getRiskColor(status) {
     };
 
     return colors[status] || "#3b82f6";
-
 }
 
 
-/* =========================================
-   UPDATE PREDICTION RESULTS
-========================================= */
+// ======================================================
+// UPDATE PREDICTION RESULTS
+// ======================================================
 
 function updatePrediction(data, inputs) {
 
@@ -75,13 +83,15 @@ function updatePrediction(data, inputs) {
         !status ||
         typeof alert !== "boolean"
     ) {
-        throw new Error("The API returned an invalid prediction result.");
+        throw new Error(
+            "The API returned an invalid prediction result."
+        );
     }
 
     const color = getRiskColor(status);
 
 
-    /* RESULT CARDS */
+    // RESULT CARDS
 
     const riskValue = document.getElementById("riskValue");
 
@@ -109,7 +119,7 @@ function updatePrediction(data, inputs) {
         alert ? "#ef4444" : "#22c55e";
 
 
-    /* RISK GAUGE */
+    // RISK GAUGE
 
     const gauge = document.getElementById("riskGauge");
 
@@ -126,7 +136,7 @@ function updatePrediction(data, inputs) {
         risk.toFixed(2);
 
 
-    /* ALERT THRESHOLD */
+    // ALERT THRESHOLD
 
     document.getElementById("thresholdValue").textContent =
         threshold + " / 100";
@@ -157,7 +167,7 @@ function updatePrediction(data, inputs) {
     }
 
 
-    /* SENSOR INPUT SUMMARY */
+    // SENSOR INPUT SUMMARY
 
     document.getElementById("summaryTorque").textContent =
         inputs.torque + " Nm";
@@ -172,7 +182,7 @@ function updatePrediction(data, inputs) {
         inputs.bearing + " °C";
 
 
-    /* DISPLAY RESULTS */
+    // DISPLAY RESULTS
 
     resultSection.style.display = "block";
 
@@ -180,13 +190,12 @@ function updatePrediction(data, inputs) {
         behavior: "smooth",
         block: "start"
     });
-
 }
 
 
-/* =========================================
-   FORM SUBMISSION
-========================================= */
+// ======================================================
+// FORM SUBMISSION
+// ======================================================
 
 fuzzyForm.addEventListener("submit", async function(event) {
 
@@ -197,7 +206,7 @@ fuzzyForm.addEventListener("submit", async function(event) {
     errorMessage.style.display = "none";
 
 
-    /* GET INPUT VALUES */
+    // GET INPUT VALUES
 
     const inputs = {
 
@@ -212,7 +221,7 @@ fuzzyForm.addEventListener("submit", async function(event) {
     };
 
 
-    /* VALIDATE INPUTS */
+    // VALIDATE INPUTS
 
     for (const [key, value] of Object.entries(inputs)) {
 
@@ -224,13 +233,11 @@ fuzzyForm.addEventListener("submit", async function(event) {
             errorMessage.style.display = "block";
 
             return;
-
         }
-
     }
 
 
-    /* API REQUEST BODY */
+    // API REQUEST BODY
 
     const body = {
 
@@ -245,7 +252,7 @@ fuzzyForm.addEventListener("submit", async function(event) {
     };
 
 
-    /* BUTTON STATE */
+    // BUTTON STATE
 
     predictButton.disabled = true;
 
@@ -257,10 +264,10 @@ fuzzyForm.addEventListener("submit", async function(event) {
 
     try {
 
-        /* SEND REQUEST TO FLASK */
+        // SEND REQUEST TO FLASK
 
         const response = await fetch(
-            API_URL + "/api/fuzzy-predict",
+            `${API_URL}/api/fuzzy-predict`,
             {
                 method: "POST",
 
@@ -276,7 +283,7 @@ fuzzyForm.addEventListener("submit", async function(event) {
         const data = await response.json();
 
 
-        /* CHECK API RESPONSE */
+        // CHECK API RESPONSE
 
         if (!response.ok || !data.success) {
 
@@ -285,11 +292,10 @@ fuzzyForm.addEventListener("submit", async function(event) {
                 data.error ||
                 "Fuzzy prediction failed."
             );
-
         }
 
 
-        /* UPDATE RESULTS */
+        // UPDATE RESULTS
 
         updatePrediction(data, inputs);
 
@@ -298,7 +304,6 @@ fuzzyForm.addEventListener("submit", async function(event) {
             "Fuzzy Logic V2 API: Connected successfully";
 
     }
-
 
     catch(error) {
 
@@ -313,7 +318,6 @@ fuzzyForm.addEventListener("submit", async function(event) {
             "Fuzzy Logic V2 API: Request failed";
 
     }
-
 
     finally {
 

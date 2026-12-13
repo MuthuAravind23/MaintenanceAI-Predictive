@@ -1,5 +1,15 @@
 
-const API_URL = "http://127.0.0.1:5000";
+// ======================================================
+// MAINTAI - PREDICTION API CONFIGURATION
+// ======================================================
+
+const API_URL = (
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1"
+)
+    ? "http://127.0.0.1:5000"
+    : "https://maintenanceai-predictive.onrender.com";
+
 
 // ======================================================
 // 1. DOM ELEMENTS AND CHART INSTANCES
@@ -19,18 +29,13 @@ let comparisonChart = null;
 // ======================================================
 
 function getRiskColor(risk) {
-
     switch (String(risk).toLowerCase()) {
-
         case "low":
             return "#22c55e";
-
         case "medium":
             return "#f59e0b";
-
         case "high":
             return "#ef4444";
-
         default:
             return "#3b82f6";
     }
@@ -43,40 +48,28 @@ function getRiskColor(risk) {
 
 function updateResultColors(prediction, risk) {
 
-    const statusElement =
-        document.getElementById("machineStatus");
-
-    const riskElement =
-        document.getElementById("riskLevel");
+    const statusElement = document.getElementById("machineStatus");
+    const riskElement = document.getElementById("riskLevel");
 
     statusElement.className = "result-value";
     riskElement.className = "result-value";
 
     if (Number(prediction) === 1) {
-
         statusElement.classList.add("status-failed");
-
     } else {
-
         statusElement.classList.add("status-working");
-
     }
 
     const riskClasses = {
-
         low: "risk-low",
         medium: "risk-medium",
         high: "risk-high"
-
     };
 
-    const selectedClass =
-        riskClasses[String(risk).toLowerCase()];
+    const selectedClass = riskClasses[String(risk).toLowerCase()];
 
     if (selectedClass) {
-
         riskElement.classList.add(selectedClass);
-
     }
 }
 
@@ -95,18 +88,12 @@ const centerTextPlugin = {
 
         if (!chartArea) return;
 
-        const centerX =
-            (chartArea.left + chartArea.right) / 2;
-
-        const centerY =
-            (chartArea.top + chartArea.bottom) / 2;
+        const centerX = (chartArea.left + chartArea.right) / 2;
+        const centerY = (chartArea.top + chartArea.bottom) / 2;
 
         ctx.save();
-
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-
-        // Main percentage
 
         ctx.font = "bold 32px Arial";
         ctx.fillStyle = "#f8fafc";
@@ -117,8 +104,6 @@ const centerTextPlugin = {
             centerY - 15
         );
 
-        // Description
-
         ctx.font = "12px Arial";
         ctx.fillStyle = "#94a3b8";
 
@@ -127,8 +112,6 @@ const centerTextPlugin = {
             centerX,
             centerY + 14
         );
-
-        // Dynamic scale
 
         ctx.font = "11px Arial";
         ctx.fillStyle = "#60a5fa";
@@ -150,18 +133,11 @@ const centerTextPlugin = {
 
 function updateChartTitles() {
 
-    const headings = document.querySelectorAll(
-        ".chart-section h3"
-    );
+    const headings = document.querySelectorAll(".chart-section h3");
 
     if (headings.length >= 2) {
-
-        headings[0].textContent =
-            "Failure Probability Gauge";
-
-        headings[1].textContent =
-            "Failure vs Non-failure Probability";
-
+        headings[0].textContent = "Failure Probability Gauge";
+        headings[1].textContent = "Failure vs Non-failure Probability";
     }
 }
 
@@ -172,10 +148,7 @@ function updateChartTitles() {
 
 function calculateGaugeScale(failure) {
 
-    const scaleOptions = [
-        1, 2, 5, 10, 20, 50, 100
-    ];
-
+    const scaleOptions = [1, 2, 5, 10, 20, 50, 100];
     const requiredScale = failure * 1.25;
 
     return scaleOptions.find(
@@ -190,21 +163,11 @@ function calculateGaugeScale(failure) {
 
 function updateCharts(failurePercentage, risk) {
 
-    const failure = Math.max(
-        0,
-        Math.min(100, failurePercentage)
-    );
-
+    const failure = Math.max(0, Math.min(100, failurePercentage));
     const nonFailure = 100 - failure;
-
     const riskColor = getRiskColor(risk);
 
     updateChartTitles();
-
-
-    // ==================================================
-    // DYNAMIC GAUGE CALCULATION
-    // ==================================================
 
     const scaleMax = calculateGaugeScale(failure);
 
@@ -213,38 +176,25 @@ function updateCharts(failurePercentage, risk) {
         scaleMax - failure
     );
 
-
-    // ==================================================
-    // CHART 1: CIRCULAR FAILURE PROBABILITY GAUGE
-    // ==================================================
+    // CHART 1: FAILURE PROBABILITY GAUGE
 
     if (gaugeChart) {
-
         gaugeChart.destroy();
-
     }
 
     gaugeChart = new Chart(
-
         document.getElementById("probabilityBarChart"),
-
         {
-
             type: "doughnut",
 
             data: {
-
                 labels: [
                     "Failure Probability",
                     "Remaining Gauge Scale"
                 ],
 
                 datasets: [{
-
-                    data: [
-                        failure,
-                        gaugeRemaining
-                    ],
+                    data: [failure, gaugeRemaining],
 
                     backgroundColor: [
                         riskColor,
@@ -252,105 +202,67 @@ function updateCharts(failurePercentage, risk) {
                     ],
 
                     borderWidth: 0,
-
                     hoverOffset: 6,
-
                     spacing: 3
-
                 }]
-
             },
 
             options: {
-
                 responsive: true,
-
                 maintainAspectRatio: false,
-
                 cutout: "76%",
-
                 rotation: -90,
 
                 plugins: {
-
                     legend: {
                         display: false
                     },
 
                     centerText: {
-
                         percentage: failure.toFixed(2),
-
                         scaleMax: scaleMax
-
                     },
 
                     tooltip: {
-
                         callbacks: {
-
                             label: function(context) {
 
                                 if (context.dataIndex === 0) {
-
                                     return "Failure probability: " +
                                         failure.toFixed(2) + "%";
-
                                 }
 
                                 return "Remaining gauge scale: " +
                                     gaugeRemaining.toFixed(2) + "%";
-
                             }
-
                         }
-
                     }
-
                 }
-
             },
 
             plugins: [centerTextPlugin]
-
         }
-
     );
 
 
-    // ==================================================
-    // CHART 2: FAILURE VS NON-FAILURE BAR CHART
-    // ==================================================
+    // CHART 2: FAILURE VS NON-FAILURE
 
     if (comparisonChart) {
-
         comparisonChart.destroy();
-
     }
 
     comparisonChart = new Chart(
-
         document.getElementById("probabilityDoughnutChart"),
-
         {
-
             type: "bar",
 
             data: {
-
-                labels: [
-                    "Failure",
-                    "Non-failure"
-                ],
+                labels: ["Failure", "Non-failure"],
 
                 datasets: [{
-
                     label: "Probability",
 
-                    data: [
-                        failure,
-                        nonFailure
-                    ],
+                    data: [failure, nonFailure],
 
                     backgroundColor: [
                         "#ef4444",
@@ -358,108 +270,73 @@ function updateCharts(failurePercentage, risk) {
                     ],
 
                     borderRadius: 9,
-
                     borderSkipped: false,
-
                     barThickness: 65
-
                 }]
-
             },
 
             options: {
-
                 responsive: true,
-
                 maintainAspectRatio: false,
 
                 layout: {
-
                     padding: {
                         top: 30,
                         bottom: 5
                     }
-
                 },
 
                 scales: {
-
                     y: {
-
                         beginAtZero: true,
-
                         min: 0,
-
                         max: 100,
 
                         ticks: {
-
                             color: "#94a3b8",
-
                             stepSize: 20,
 
                             callback: function(value) {
-
                                 return value + "%";
-
                             }
-
                         },
 
                         grid: {
-
                             color: "#26364d"
-
                         }
-
                     },
 
                     x: {
-
                         ticks: {
-
                             color: "#e2e8f0",
 
                             font: {
                                 size: 13
                             }
-
                         },
 
                         grid: {
                             display: false
                         }
-
                     }
-
                 },
 
                 plugins: {
-
                     legend: {
                         display: false
                     },
 
                     tooltip: {
-
                         callbacks: {
-
                             label: function(context) {
-
                                 return context.raw.toFixed(2) + "%";
-
                             }
-
                         }
-
                     }
-
                 }
-
             },
 
             plugins: [{
-
                 id: "barValueLabels",
 
                 afterDatasetsDraw(chart) {
@@ -467,11 +344,8 @@ function updateCharts(failurePercentage, risk) {
                     const { ctx } = chart;
 
                     ctx.save();
-
                     ctx.font = "bold 13px Arial";
-
                     ctx.textAlign = "center";
-
                     ctx.textBaseline = "bottom";
 
                     chart.data.datasets[0].data.forEach(
@@ -483,31 +357,21 @@ function updateCharts(failurePercentage, risk) {
                             ctx.fillStyle = "#f8fafc";
 
                             ctx.fillText(
-
                                 value.toFixed(2) + "%",
-
                                 bar.x,
-
                                 Math.max(
                                     chart.chartArea.top + 16,
                                     bar.y - 8
                                 )
-
                             );
-
                         }
                     );
 
                     ctx.restore();
-
                 }
-
             }]
-
         }
-
     );
-
 }
 
 
@@ -557,9 +421,7 @@ function collectMachineInputs() {
 
         "Tool Wear Percentage [%]":
             Number(document.getElementById("wearPercentage").value)
-
     };
-
 }
 
 
@@ -574,25 +436,18 @@ function validateInputs(input) {
         if (key === "Type") {
 
             if (!["L", "M", "H"].includes(value)) {
-
                 return "Invalid machine type.";
-
             }
 
             continue;
-
         }
 
         if (!Number.isFinite(value)) {
-
             return `Please enter a valid number for ${key}.`;
-
         }
-
     }
 
     return null;
-
 }
 
 
@@ -605,138 +460,73 @@ form.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     errorMessage.textContent = "";
-
     resultSection.style.display = "none";
 
-
-    // Collect inputs
-
     const input = collectMachineInputs();
-
-
-    // Validate inputs
 
     const validationError = validateInputs(input);
 
     if (validationError) {
-
         errorMessage.textContent = validationError;
-
         return;
-
     }
 
-
     button.disabled = true;
-
     button.textContent = "Analyzing Machine...";
-
 
     try {
 
-        // Send data to Flask backend
-
         const response = await fetch(
-
             `${API_URL}/api/predict`,
-
             {
-
                 method: "POST",
 
                 headers: {
-
                     "Content-Type": "application/json"
-
                 },
 
                 body: JSON.stringify(input)
-
             }
-
         );
-
 
         const data = await response.json();
 
-
         if (!response.ok) {
-
             throw new Error(
-
                 data.error ||
                 data.message ||
                 "Prediction request failed."
-
             );
-
         }
 
-
-        // Read prediction results
-
         const prediction = Number(data.prediction);
-
-        const failurePercentage =
-            Number(data.failure_percentage);
-
+        const failurePercentage = Number(data.failure_percentage);
         const machineStatus = data.machine_status;
-
         const riskLevel = data.risk_level;
 
-
-        // Validate API response
-
         if (
-
             !Number.isFinite(failurePercentage) ||
-
             failurePercentage < 0 ||
-
             failurePercentage > 100 ||
-
             ![0, 1].includes(prediction) ||
-
             !["Working", "Failed"].includes(machineStatus) ||
-
             !["Low", "Medium", "High"].includes(riskLevel)
-
         ) {
-
             throw new Error(
                 "The API returned an unexpected prediction response."
             );
-
         }
-
-
-        // Update machine status
 
         document.getElementById("machineStatus").textContent =
             machineStatus;
 
-
-        // Update failure probability
-
         document.getElementById("failureProbability").textContent =
             failurePercentage.toFixed(2) + "%";
-
-
-        // Update risk level
 
         document.getElementById("riskLevel").textContent =
             riskLevel;
 
-
-        // Update result colors
-
-        updateResultColors(
-            prediction,
-            riskLevel
-        );
-
-
-        // Update prediction message
+        updateResultColors(prediction, riskLevel);
 
         document.getElementById("predictionMessage").textContent =
 
@@ -746,43 +536,25 @@ form.addEventListener("submit", async function(event) {
 
                 : "The model predicts normal operation. Continue routine monitoring.";
 
-
-        // Update charts
-
-        updateCharts(
-            failurePercentage,
-            riskLevel
-        );
-
-
-        // Display results
+        updateCharts(failurePercentage, riskLevel);
 
         resultSection.style.display = "block";
 
         resultSection.scrollIntoView({
-
             behavior: "smooth",
-
             block: "start"
-
         });
-
 
     } catch(error) {
 
         errorMessage.textContent =
-
             "Unable to generate prediction: " +
             error.message +
             ". Check that the Flask backend is running.";
 
-
     } finally {
 
         button.disabled = false;
-
         button.textContent = "Predict Machine Condition";
-
     }
-
 });
