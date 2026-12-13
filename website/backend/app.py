@@ -10,13 +10,13 @@ from fuzzy_engine import predict_fuzzy, get_fuzzy_info
 
 
 # ============================================================
-# CONFIGURATION
+# PORTABLE PROJECT PATHS
 # ============================================================
 
-ROOT = Path(r"D:\Soft Computing")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 MODEL_PATH = (
-    ROOT
+    PROJECT_ROOT
     / "deployment"
     / "random_forest"
     / "random_forest_pipeline.joblib"
@@ -53,6 +53,7 @@ print("\n==========================================")
 print("MAINTAI PREDICTIVE MAINTENANCE BACKEND")
 print("==========================================")
 
+print("Project root:", PROJECT_ROOT)
 print("Random Forest model loaded successfully.")
 print("Number of expected features:", len(FEATURE_COLUMNS))
 
@@ -187,7 +188,6 @@ def predict():
             risk_level = "High"
 
         return jsonify({
-
             "success": True,
             "model": "Random Forest",
             "prediction": prediction,
@@ -198,7 +198,6 @@ def predict():
             "failure_percentage": failure_percentage,
             "risk_level": risk_level,
             "threshold": THRESHOLD
-
         })
 
     except (ValueError, TypeError) as error:
@@ -272,7 +271,7 @@ def fuzzy_predict():
 
 
 # ============================================================
-# RUN SERVER
+# RUN SERVER LOCALLY
 # ============================================================
 
 if __name__ == "__main__":
