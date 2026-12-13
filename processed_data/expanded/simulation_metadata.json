@@ -1,0 +1,77 @@
+{
+    "dataset": "Expanded Industrial Machine Health Dataset",
+    "version": "v1.2",
+    "original_dataset": "AI4I 2020 Predictive Maintenance Dataset",
+    "original_records": 10000,
+    "simulated_records": 10000,
+    "total_records": 20000,
+    "expansion_method": "Bootstrap sampling with replacement and controlled numerical perturbations.",
+    "random_seed": 42,
+    "synthetic_data_method": "Synthetic observations are sampled exclusively from the original training partition. Controlled noise is applied to selected operating parameters.",
+    "original_features": [
+        "Type",
+        "Air temperature [K]",
+        "Process temperature [K]",
+        "Rotational speed [rpm]",
+        "Torque [Nm]",
+        "Tool wear [min]"
+    ],
+    "simulated_sensor_features": [
+        "Vibration RMS [mm/s]",
+        "Bearing Temperature [\u00b0C]",
+        "Humidity [%]",
+        "Lubrication Quality [0-100]"
+    ],
+    "engineered_features": [
+        "Temperature Difference [K]",
+        "Mechanical Power [kW]",
+        "Tool Wear Percentage [%]"
+    ],
+    "target_variable": "Machine failure",
+    "failure_label_method": "Synthetic failure and failure-mode labels are inherited from the corresponding original training parent.",
+    "split_strategy": "Stratified 70:15:15 split of original observations. All synthetic observations are assigned to training.",
+    "train_records": 17000,
+    "validation_records": 1500,
+    "test_records": 1500,
+    "split_details": {
+        "original_training_records": 7000,
+        "original_validation_records": 1500,
+        "original_test_records": 1500,
+        "simulated_training_records": 10000,
+        "simulated_validation_records": 0,
+        "simulated_test_records": 0
+    },
+    "record_origin_values": [
+        "Original",
+        "Simulated"
+    ],
+    "sensor_data_origin": "Simulated",
+    "simulation_version": "v1.2",
+    "simulation_assumptions": {
+        "air_temperature_noise_sd_K": 0.12,
+        "process_temperature_noise_sd_K": 0.12,
+        "rotational_speed_noise_sd_rpm": 12,
+        "torque_noise_sd_Nm": 0.6,
+        "tool_wear_noise_sd_min": 1.5,
+        "vibration_noise_sd_mm_s": 0.25,
+        "bearing_temperature_noise_sd_C": 1.5,
+        "humidity_noise_sd_percent": 7,
+        "lubrication_quality_noise_sd": 5
+    },
+    "data_integrity": {
+        "original_records_preserved": true,
+        "synthetic_records_derived_from_training_only": true,
+        "validation_test_contain_only_original_records": true,
+        "failure_labels_randomly_generated": false,
+        "additional_sensor_values_are_real_measurements": false
+    },
+    "limitations": [
+        "Additional sensor measurements are simulated, not real industrial measurements.",
+        "Synthetic records are generated using bootstrap sampling and controlled perturbations.",
+        "Synthetic failure labels are inherited from parent observations.",
+        "Simulated sensor relationships require validation against real industrial sensor data.",
+        "Synthetic records are not independent real-world machine observations.",
+        "Model performance on this dataset does not guarantee equivalent real-world performance."
+    ],
+    "purpose": "Educational and research use for exploratory data analysis, neural network predictive maintenance, fuzzy logic maintenance prioritization and reliability analysis."
+}

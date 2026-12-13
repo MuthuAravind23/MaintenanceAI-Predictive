@@ -1,0 +1,28 @@
+Column,Data Type,Description
+UDI,object,Unique identifier of an original or simulated observation.
+Product ID,str,Original or generated product identifier.
+Type,str,Machine product quality type.
+Air temperature [K],float64,Air temperature in Kelvin.
+Process temperature [K],float64,Process temperature in Kelvin.
+Rotational speed [rpm],float64,Rotational speed in revolutions per minute.
+Torque [Nm],float64,Operating torque in Newton metres.
+Tool wear [min],float64,Tool wear duration in minutes.
+Machine failure,int64,Binary target: 1 indicates failure and 0 indicates no failure.
+TWF,int64,Tool wear failure indicator inherited from AI4I.
+HDF,int64,Heat dissipation failure indicator inherited from AI4I.
+PWF,int64,Power failure indicator inherited from AI4I.
+OSF,int64,Overstrain failure indicator inherited from AI4I.
+RNF,int64,Random failure indicator inherited from AI4I.
+Record ID,str,Unique identifier for every dataset record.
+Record Origin,str,Original or Simulated record.
+Parent UDI,str,Original training observation used as the synthetic parent.
+Dataset Split,str,"Train, Validation or Test partition."
+Vibration RMS [mm/s],float64,Simulated vibration RMS measurement.
+Bearing Temperature [°C],float64,Simulated bearing temperature.
+Humidity [%],float64,Simulated humidity percentage.
+Lubrication Quality [0-100],float64,Simulated lubrication quality index.
+Sensor Data Origin,str,Origin of the additional sensor measurements.
+Simulation Version,str,Version of the simulation procedure.
+Temperature Difference [K],float64,Process temperature minus air temperature.
+Mechanical Power [kW],float64,Estimated mechanical power in kilowatts.
+Tool Wear Percentage [%],float64,Tool wear relative to 253 minutes.

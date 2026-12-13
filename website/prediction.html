@@ -1,0 +1,458 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MaintAI | Machine Failure Prediction</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .maintai-header {
+            background: #0f172a;
+            border-bottom: 1px solid #26364d;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .maintai-brand {
+            color: #f8fafc;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .maintai-brand span {
+            color: #3b82f6;
+        }
+
+        .maintai-nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .maintai-nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .maintai-nav a:hover,
+        .maintai-nav a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .prediction-container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #94a3b8;
+        }
+
+        .form-section {
+            background: #17243a;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+        }
+
+        .form-section h2 {
+            margin-bottom: 22px;
+            color: #f1f5f9;
+            font-size: 21px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 9px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #f8fafc;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: #3b82f6;
+        }
+
+        .hint {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 18px;
+            line-height: 1.6;
+        }
+
+        .predict-btn {
+            background: #2563eb;
+            color: white;
+            padding: 16px 30px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .predict-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .predict-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        #error-message {
+            color: #f87171;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        #result {
+            display: none;
+            background: #17243a;
+            padding: 28px;
+            margin-top: 30px;
+            border-radius: 16px;
+        }
+
+        #result h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .result-card {
+            background: #0f172a;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #26364d;
+        }
+
+        .result-label {
+            color: #cbd5e1;
+            font-size: 16px;
+        }
+
+        .result-value {
+            font-size: 30px;
+            font-weight: 700;
+            margin-top: 12px;
+            color: #f8fafc;
+            transition: color 0.3s ease;
+        }
+
+        .status-working,
+        .risk-low {
+            color: #22c55e !important;
+        }
+
+        .status-failed,
+        .risk-high {
+            color: #ef4444 !important;
+        }
+
+        .risk-medium {
+            color: #f59e0b !important;
+        }
+
+        #predictionMessage {
+            margin-top: 22px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-top: 28px;
+        }
+
+        .chart-section {
+            background: #0f172a;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #26364d;
+        }
+
+        .chart-section h3 {
+            color: #e2e8f0;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 280px;
+        }
+
+        .result-note {
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 22px;
+        }
+
+        @media(max-width: 800px) {
+            .result-grid,
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .prediction-container {
+                padding: 16px;
+            }
+
+            .result-value {
+                font-size: 25px;
+            }
+
+            .maintai-header {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="maintai-header">
+    <div class="maintai-brand">Maint<span>AI</span></div>
+
+    <nav class="maintai-nav">
+        <a href="index.html">Dashboard</a>
+        <a href="prediction.html" class="active" aria-current="page">
+            Random Forest Prediction
+        </a>
+        <a href="fuzzy.html">Fuzzy Logic</a>
+    </nav>
+</header>
+
+<div class="prediction-container">
+
+    <div class="page-heading">
+        <h1>Machine Failure Prediction</h1>
+        <p>
+            Enter machine sensor measurements to estimate machine failure
+            probability using the Random Forest model.
+        </p>
+    </div>
+
+    <form id="predictionForm">
+
+        <section class="form-section">
+            <h2>1. Machine Information</h2>
+
+            <div class="input-grid">
+
+                <div class="field">
+                    <label for="Type">Machine Type</label>
+                    <select id="Type" required>
+                        <option value="L">L - Low</option>
+                        <option value="M">M - Medium</option>
+                        <option value="H">H - High</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="air">Air Temperature [K]</label>
+                    <input id="air" type="number" step="any" value="300" required>
+                </div>
+
+                <div class="field">
+                    <label for="process">Process Temperature [K]</label>
+                    <input id="process" type="number" step="any" value="310" required>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>2. Mechanical Measurements</h2>
+
+            <div class="input-grid">
+
+                <div class="field">
+                    <label for="rpm">Rotational Speed [rpm]</label>
+                    <input id="rpm" type="number" step="any" value="1500" required>
+                </div>
+
+                <div class="field">
+                    <label for="torque">Torque [Nm]</label>
+                    <input id="torque" type="number" step="any" value="40" required>
+                </div>
+
+                <div class="field">
+                    <label for="wear">Tool Wear [min]</label>
+                    <input id="wear" type="number" step="any" value="100" required>
+                </div>
+
+                <div class="field">
+                    <label for="vibration">Vibration RMS [mm/s]</label>
+                    <input id="vibration" type="number" step="any" value="2" required>
+                </div>
+
+                <div class="field">
+                    <label for="bearing">Bearing Temperature [°C]</label>
+                    <input id="bearing" type="number" step="any" value="65" required>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>3. Environmental and Engineered Measurements</h2>
+
+            <div class="input-grid">
+
+                <div class="field">
+                    <label for="humidity">Humidity [%]</label>
+                    <input id="humidity" type="number" step="any" value="50" required>
+                </div>
+
+                <div class="field">
+                    <label for="lubrication">Lubrication Quality [0-100]</label>
+                    <input id="lubrication" type="number" step="any" value="80" required>
+                </div>
+
+                <div class="field">
+                    <label for="tempDiff">Temperature Difference [K]</label>
+                    <input id="tempDiff" type="number" step="any" value="10" required>
+                </div>
+
+                <div class="field">
+                    <label for="power">Mechanical Power [kW]</label>
+                    <input id="power" type="number" step="any" value="6.28" required>
+                </div>
+
+                <div class="field">
+                    <label for="wearPercentage">Tool Wear Percentage [%]</label>
+                    <input id="wearPercentage" type="number" step="any" value="25" required>
+                </div>
+
+            </div>
+
+            <p class="hint">
+                Enter the machine measurements in the specified units.
+                The initial values are illustrative examples, not actual
+                sensor readings.
+            </p>
+        </section>
+
+        <button type="submit" class="predict-btn" id="predictButton">
+            Predict Machine Condition
+        </button>
+
+        <p id="error-message"></p>
+
+    </form>
+
+    <section id="result">
+
+        <h2>Prediction Result</h2>
+
+        <div class="result-grid">
+
+            <div class="result-card">
+                <div class="result-label">Machine Status</div>
+                <div class="result-value" id="machineStatus">-</div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-label">Failure Probability</div>
+                <div class="result-value" id="failureProbability">-</div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-label">Risk Level</div>
+                <div class="result-value" id="riskLevel">-</div>
+            </div>
+
+        </div>
+
+        <p id="predictionMessage"></p>
+
+        <div class="chart-grid">
+
+            <div class="chart-section">
+                <h3>Failure Probability (%)</h3>
+                <div class="chart-container">
+                    <canvas id="probabilityBarChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <h3>Machine Condition Distribution</h3>
+                <div class="chart-container">
+                    <canvas id="probabilityDoughnutChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="result-note">
+            These results represent the Random Forest model's prediction,
+            not a guarantee of actual machine condition. The remaining
+            probability represents the model's non-failure probability.
+            Always validate predictions against real machine measurements.
+        </p>
+
+    </section>
+
+</div>
+
+<script src="js/prediction.js"></script>
+
+</body>
+</html>
+```

@@ -1,0 +1,16 @@
+Feature,Importance
+num__Rotational speed [rpm],0.19950226
+num__Tool Wear Percentage [%],0.19527176
+num__Torque [Nm],0.13713692
+num__Mechanical Power [kW],0.113131344
+num__Tool wear [min],0.097850144
+num__Temperature Difference [K],0.06964872
+cat__Type_M,0.02876131
+num__Air temperature [K],0.026912387
+num__Lubrication Quality [0-100],0.026477545
+num__Process temperature [K],0.025319465
+cat__Type_L,0.020585204
+cat__Type_H,0.01567107
+num__Humidity [%],0.015293725
+num__Vibration RMS [mm/s],0.014455942
+num__Bearing Temperature [°C],0.013982116

@@ -1,0 +1,12 @@
+{
+    "experiment": "Final Random Forest + Fuzzy Logic V2 Hybrid",
+    "dataset": "Untouched original test dataset",
+    "test_records": 1500,
+    "actual_failures": 51,
+    "rf_weight": 0.8,
+    "fuzzy_weight": 0.2,
+    "rf_threshold_selected_on_validation": 0.4,
+    "fuzzy_threshold_selected_on_validation": 91,
+    "hybrid_threshold_selected_on_validation": 0.64,
+    "thresholds_tuned_on_test": false
+}

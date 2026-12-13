@@ -1,0 +1,35 @@
+{
+    "model_name": "Random Forest",
+    "model_type": "RandomForestClassifier",
+    "target": "Machine failure",
+    "classes": {
+        "0": "Working",
+        "1": "Failed"
+    },
+    "decision_threshold": 0.5,
+    "features": [
+        "Type",
+        "Air temperature [K]",
+        "Process temperature [K]",
+        "Rotational speed [rpm]",
+        "Torque [Nm]",
+        "Tool wear [min]",
+        "Vibration RMS [mm/s]",
+        "Bearing Temperature [\u00b0C]",
+        "Humidity [%]",
+        "Lubrication Quality [0-100]",
+        "Temperature Difference [K]",
+        "Mechanical Power [kW]",
+        "Tool Wear Percentage [%]"
+    ],
+    "preprocessing_included": true,
+    "model_file": "random_forest_pipeline.joblib",
+    "performance": {
+        "accuracy": 0.9873,
+        "precision": 0.8333,
+        "recall": 0.7843,
+        "f1_score": 0.8081,
+        "roc_auc": 0.9758,
+        "pr_auc_average_precision": 0.8278
+    }
+}

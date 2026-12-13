@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MaintAI | Fuzzy Logic Analysis</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/fuzzy.css">
+
+    <style>
+        /* Shared Top Navigation */
+
+        .maintai-header {
+            background: #0f172a;
+            border-bottom: 1px solid #26364d;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .maintai-brand {
+            color: #f8fafc;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .maintai-brand span {
+            color: #3b82f6;
+        }
+
+        .maintai-nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .maintai-nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .maintai-nav a:hover,
+        .maintai-nav a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        @media (max-width: 800px) {
+            .maintai-header {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SHARED TOP NAVIGATION -->
+
+<header class="maintai-header">
+
+    <div class="maintai-brand">
+        Maint<span>AI</span>
+    </div>
+
+    <nav class="maintai-nav">
+
+        <a href="index.html">
+            Dashboard
+        </a>
+
+        <a href="prediction.html">
+            Random Forest Prediction
+        </a>
+
+        <a href="fuzzy.html" class="active" aria-current="page">
+            Fuzzy Logic
+        </a>
+
+    </nav>
+
+</header>
+
+
+<div class="fuzzy-container">
+
+    <!-- PAGE HEADING -->
+
+    <header class="page-heading">
+
+        <h1>Fuzzy Logic Analysis</h1>
+
+        <p>
+            Evaluate machine operating conditions using the
+            Fuzzy Logic V2 maintenance-risk assessment system.
+            The model uses 81 fuzzy rules and four sensor inputs.
+        </p>
+
+    </header>
+
+
+    <!-- FUZZY INPUT FORM -->
+
+    <form id="fuzzyForm">
+
+        <section class="form-section">
+
+            <h2>1. Mechanical and Thermal Measurements</h2>
+
+            <p>
+                Enter machine sensor measurements to evaluate
+                its maintenance risk.
+            </p>
+
+            <div class="input-grid">
+
+                <div class="field">
+
+                    <label for="torque">Torque [Nm]</label>
+
+                    <input
+                        id="torque"
+                        type="number"
+                        step="any"
+                        min="3.072"
+                        max="77.328"
+                        value="25"
+                        required
+                    >
+
+                    <small>Model range: 3.072–77.328 Nm</small>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="rpm">Rotational Speed [rpm]</label>
+
+                    <input
+                        id="rpm"
+                        type="number"
+                        step="any"
+                        min="1150.82"
+                        max="2903.18"
+                        value="1500"
+                        required
+                    >
+
+                    <small>Model range: 1150.82–2903.18 rpm</small>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="wear">Tool Wear [min]</label>
+
+                    <input
+                        id="wear"
+                        type="number"
+                        step="any"
+                        min="0"
+                        max="255.53"
+                        value="20"
+                        required
+                    >
+
+                    <small>Model range: 0–255.53 min</small>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="bearing">Bearing Temperature [°C]</label>
+
+                    <input
+                        id="bearing"
+                        type="number"
+                        step="any"
+                        min="32.8425"
+                        max="52.7643"
+                        value="39"
+                        required
+                    >
+
+                    <small>Model range: 32.8425–52.7643 °C</small>
+
+                </div>
+
+            </div>
+
+            <p class="result-note">
+                Enter all four measurements within the model's
+                supported input ranges. Initial values are
+                illustrative examples, not actual machine readings.
+            </p>
+
+        </section>
+
+
+        <!-- PREDICTION BUTTON -->
+
+        <button
+            type="submit"
+            class="predict-btn"
+            id="predictButton"
+        >
+            Evaluate Maintenance Risk
+        </button>
+
+
+        <!-- ERROR MESSAGE -->
+
+        <p id="error-message" role="alert"></p>
+
+
+        <!-- API STATUS -->
+
+        <p class="api-status" id="apiStatus">
+            Fuzzy Logic V2 API: Waiting for prediction
+        </p>
+
+    </form>
+
+
+    <!-- FUZZY PREDICTION RESULTS -->
+
+    <section id="result">
+
+        <h2>2. Fuzzy Logic Prediction Result</h2>
+
+        <div class="result-grid">
+
+            <div class="result-card">
+
+                <div class="result-label">
+                    Maintenance Risk
+                </div>
+
+                <div class="result-value" id="riskValue">
+                    -
+                </div>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <div class="result-label">
+                    Maintenance Status
+                </div>
+
+                <div class="result-value" id="maintenanceStatus">
+                    -
+                </div>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <div class="result-label">
+                    Maintenance Alert
+                </div>
+
+                <div class="result-value" id="maintenanceAlert">
+                    -
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- VISUALIZATIONS -->
+
+        <div class="visual-grid">
+
+            <div class="visual-card">
+
+                <h3>Maintenance Risk Gauge</h3>
+
+                <div class="gauge-wrapper">
+
+                    <div class="gauge" id="riskGauge">
+
+                        <div class="gauge-content">
+
+                            <div class="gauge-value" id="gaugeValue">
+                                0
+                            </div>
+
+                            <div class="gauge-label">
+                                Risk Score / 100
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="visual-card">
+
+                <h3>Maintenance Alert Threshold</h3>
+
+                <div class="threshold-value" id="thresholdValue">
+                    91 / 100
+                </div>
+
+                <div class="threshold-track">
+
+                    <div
+                        class="threshold-fill"
+                        id="thresholdFill">
+                    </div>
+
+                </div>
+
+                <p class="threshold-description" id="thresholdMessage">
+                    The maintenance alert threshold is 91.
+                    A fuzzy risk score at or above this threshold
+                    triggers a maintenance alert.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- SENSOR INPUT SUMMARY -->
+
+        <div class="input-summary">
+
+            <h3>Evaluated Sensor Measurements</h3>
+
+            <div class="summary-grid">
+
+                <div class="summary-item">
+                    <span>Torque</span>
+                    <strong id="summaryTorque">-</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Rotational Speed</span>
+                    <strong id="summaryRpm">-</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Tool Wear</span>
+                    <strong id="summaryWear">-</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Bearing Temperature</span>
+                    <strong id="summaryBearing">-</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MODEL INFORMATION -->
+
+        <p class="result-note">
+
+            Fuzzy Logic V2 produces an interpretable maintenance-risk
+            score from 0 to 100 using membership functions and 81 rules.
+
+            This score is not a machine failure probability.
+
+            The threshold of 91 is the selected validation threshold
+            for the maintenance alert.
+
+            Membership boundaries are prototype model parameters,
+            not certified engineering limits.
+
+            Always validate the result against actual machine conditions.
+
+        </p>
+
+    </section>
+
+
+    <!-- SIMPLE FOOTER -->
+
+    <footer class="footer">
+
+       
+
+    </footer>
+
+</div>
+
+
+<script src="js/fuzzy.js"></script>
+
+</body>
+</html>
+```

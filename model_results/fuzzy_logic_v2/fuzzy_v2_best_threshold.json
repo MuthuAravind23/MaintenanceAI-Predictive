@@ -1,0 +1,6 @@
+{
+    "best_threshold": 91,
+    "validation_f1": 0.15555555555555556,
+    "validation_precision": 0.10852713178294573,
+    "validation_recall": 0.27450980392156865
+}

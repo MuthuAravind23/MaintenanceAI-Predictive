@@ -1,0 +1,22 @@
+{
+    "evaluation": "Original untouched test dataset",
+    "test_records": 1500,
+    "warning_threshold": 50,
+    "metrics": {
+        "accuracy": 0.6666666666666666,
+        "precision": 0.07074569789674952,
+        "recall": 0.7254901960784313,
+        "f1_score": 0.1289198606271777
+    },
+    "out_of_range_counts": {
+        "vibration": 0,
+        "bearing_temp": 1,
+        "tool_wear": 0,
+        "lubrication": 0
+    },
+    "status_distribution": {
+        "Monitor": 902,
+        "Maintenance Required": 523,
+        "Normal": 75
+    }
+}

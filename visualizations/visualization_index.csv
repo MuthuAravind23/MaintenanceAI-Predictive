@@ -1,0 +1,24 @@
+Gallery Number,Chart Number,Chart Name,Filename,Full Path
+1,1,01_original_failure_distribution,01_original_failure_distribution.png,D:\Soft Computing\visualizations\01_original_failure_distribution.png
+2,2,02_failure_mode_distribution,02_failure_mode_distribution.png,D:\Soft Computing\visualizations\02_failure_mode_distribution.png
+3,3,03_original_vs_simulated_records,03_original_vs_simulated_records.png,D:\Soft Computing\visualizations\03_original_vs_simulated_records.png
+4,4,04_dataset_split_distribution,04_dataset_split_distribution.png,D:\Soft Computing\visualizations\04_dataset_split_distribution.png
+5,5,05_training_class_balancing,05_training_class_balancing.png,D:\Soft Computing\visualizations\05_training_class_balancing.png
+6,6,06_sensor_distributions,06_sensor_distributions.png,D:\Soft Computing\visualizations\06_sensor_distributions.png
+7,7,07_sensor_boxplots,07_sensor_boxplots.png,D:\Soft Computing\visualizations\07_sensor_boxplots.png
+8,8,08_normalized_sensor_means,08_normalized_sensor_means.png,D:\Soft Computing\visualizations\08_normalized_sensor_means.png
+9,9,09_sensor_correlation_heatmap,09_sensor_correlation_heatmap.png,D:\Soft Computing\visualizations\09_sensor_correlation_heatmap.png
+10,10,10_sensor_relationships,10_sensor_relationships.png,D:\Soft Computing\visualizations\10_sensor_relationships.png
+11,11,11_random_forest_feature_importance,11_random_forest_feature_importance.png,D:\Soft Computing\visualizations\11_random_forest_feature_importance.png
+12,12,12_model_accuracy_comparison,12_model_accuracy_comparison.png,D:\Soft Computing\visualizations\12_model_accuracy_comparison.png
+13,13,13_precision_recall_f1_comparison,13_precision_recall_f1_comparison.png,D:\Soft Computing\visualizations\13_precision_recall_f1_comparison.png
+14,14,14_roc_auc_pr_auc_comparison,14_roc_auc_pr_auc_comparison.png,D:\Soft Computing\visualizations\14_roc_auc_pr_auc_comparison.png
+15,17,17_random_forest_confusion_matrix,17_random_forest_confusion_matrix.png,D:\Soft Computing\visualizations\17_random_forest_confusion_matrix.png
+16,23,23_fuzzy_risk_distribution,23_fuzzy_risk_distribution.png,D:\Soft Computing\visualizations\23_fuzzy_risk_distribution.png
+17,24,24_fuzzy_linguistic_categories,24_fuzzy_linguistic_categories.png,D:\Soft Computing\visualizations\24_fuzzy_linguistic_categories.png
+18,26,26_hybrid_model_architecture,26_hybrid_model_architecture.png,D:\Soft Computing\visualizations\26_hybrid_model_architecture.png
+19,27,27_hybrid_test_metric_comparison,27_hybrid_test_metric_comparison.png,D:\Soft Computing\visualizations\27_hybrid_test_metric_comparison.png
+20,28,28_hybrid_roc_pr_comparison,28_hybrid_roc_pr_comparison.png,D:\Soft Computing\visualizations\28_hybrid_roc_pr_comparison.png
+21,29,29_hybrid_error_comparison,29_hybrid_error_comparison.png,D:\Soft Computing\visualizations\29_hybrid_error_comparison.png
+22,30,30_hybrid_confusion_matrix_comparison,30_hybrid_confusion_matrix_comparison.png,D:\Soft Computing\visualizations\30_hybrid_confusion_matrix_comparison.png
+23,31,31_hybrid_score_distribution,31_hybrid_score_distribution.png,D:\Soft Computing\visualizations\31_hybrid_score_distribution.png

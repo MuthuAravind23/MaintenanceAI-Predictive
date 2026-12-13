@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MaintanceAI | Data Analytics Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b1220;
+            color: #e2e8f0;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        .maintai-header {
+            min-height: 84px;
+            background: #0f172a;
+            border-bottom: 1px solid #263449;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 30px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .maintai-brand {
+            font-size: 34px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .maintai-brand span {
+            color: #3b82f6;
+        }
+
+        .maintai-nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .maintai-nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px 22px;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+
+        .maintai-nav a:hover,
+        .maintai-nav a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .dashboard-layout {
+            width: 100%;
+            min-height: calc(100vh - 84px);
+        }
+
+        .main-content {
+            width: 100%;
+            margin: 0;
+            padding: 35px;
+        }
+
+        .dashboard-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .dashboard-heading h1 {
+            font-size: 36px;
+            margin: 0 0 10px;
+        }
+
+        .dashboard-heading p {
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        .overview-status {
+            background: #172235;
+            border: 1px solid #29384d;
+            padding: 15px 22px;
+            border-radius: 12px;
+            color: #cbd5e1;
+        }
+
+        .status-dot {
+            color: #22c55e;
+            margin-right: 10px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 26px;
+            margin-bottom: 28px;
+        }
+
+        .kpi-card {
+            background: #172235;
+            border: 1px solid #29384d;
+            border-radius: 18px;
+            padding: 30px;
+            min-height: 220px;
+        }
+
+        .kpi-label {
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        .kpi-value {
+            font-size: 42px;
+            font-weight: 750;
+            margin: 42px 0 10px;
+        }
+
+        .kpi-description {
+            color: #8497b0;
+            font-size: 14px;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 26px;
+            margin-bottom: 28px;
+        }
+
+        .chart-card {
+            background: #172235;
+            border: 1px solid #29384d;
+            border-radius: 16px;
+            padding: 25px;
+            min-width: 0;
+        }
+
+        .chart-card h2 {
+            font-size: 20px;
+            margin: 0 0 25px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 310px;
+            width: 100%;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .summary-item {
+            background: #101b2d;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .summary-item p {
+            color: #94a3b8;
+            margin: 0 0 10px;
+        }
+
+        .summary-item strong {
+            font-size: 21px;
+        }
+
+        .correlation-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        .correlation-table th,
+        .correlation-table td {
+            padding: 14px 10px;
+            border: 1px solid #334155;
+        }
+
+        .correlation-table th {
+            background: #101b2d;
+        }
+
+        .dataset-info {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            color: #cbd5e1;
+        }
+
+        .dataset-info strong {
+            color: #60a5fa;
+            margin-left: 8px;
+        }
+
+        #dashboardError {
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 850px) {
+            .kpi-grid,
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .dashboard-heading h1 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .maintai-header {
+                padding: 15px;
+            }
+
+            .maintai-nav {
+                gap: 5px;
+            }
+
+            .maintai-nav a {
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header class="maintai-header">
+
+        <div class="maintai-brand">
+            MaintanceAI<span>AI</span>
+        </div>
+
+        <nav class="maintai-nav">
+            <a href="index.html" class="active">Dashboard</a>
+            <a href="prediction.html">Random Forest Prediction</a>
+            <a href="fuzzy.html">Fuzzy Logic</a>
+        </nav>
+
+    </header>
+
+
+    <div class="dashboard-layout">
+
+        <main class="main-content">
+
+            <!-- DASHBOARD HEADING -->
+            <section class="dashboard-heading">
+
+                <div>
+                    <h1>Data Analytics Dashboard</h1>
+                    <p>Industrial machine health and dataset insights</p>
+                </div>
+
+                <div class="overview-status">
+                    <span class="status-dot">●</span>
+                    Analytics Overview
+                </div>
+
+            </section>
+
+
+            <!-- KPI CARDS -->
+            <section class="kpi-grid">
+
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Records</div>
+                    <div class="kpi-value" id="totalRecords">Loading...</div>
+                    <div class="kpi-description">Expanded dataset</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-label">Original Failure Rate</div>
+                    <div class="kpi-value" id="failureRate">Loading...</div>
+                    <div class="kpi-description">Original AI4I dataset</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-label">Working Machines</div>
+                    <div class="kpi-value" id="workingMachines">Loading...</div>
+                    <div class="kpi-description">Original observations</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-label">Failed Machines</div>
+                    <div class="kpi-value" id="failedMachines">Loading...</div>
+                    <div class="kpi-description">Original observations</div>
+                </div>
+
+            </section>
+
+
+            <!-- FAILURE ANALYSIS -->
+            <section class="chart-grid">
+
+                <div class="chart-card">
+                    <h2>Machine Failure Distribution</h2>
+                    <div class="chart-container">
+                        <canvas id="failureChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h2>Failure Mode Distribution</h2>
+                    <div class="chart-container">
+                        <canvas id="failureModeChart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- DATASET ANALYSIS -->
+            <section class="chart-grid">
+
+                <div class="chart-card">
+                    <h2>Original vs Simulated Dataset</h2>
+                    <div class="chart-container">
+                        <canvas id="datasetChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h2>Class Balancing Analysis</h2>
+                    <div class="chart-container">
+                        <canvas id="classBalancingChart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- BALANCING SUMMARY -->
+            <section class="chart-card" style="margin-bottom:28px;">
+
+                <h2>Class Balancing Summary</h2>
+
+                <div class="summary-grid">
+
+                    <div class="summary-item">
+                        <p>Original Working</p>
+                        <strong id="originalWorkingCount">Loading...</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <p>Original Failed</p>
+                        <strong id="originalFailedCount">Loading...</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <p>Balanced Training Total</p>
+                        <strong id="balancedTotalCount">Loading...</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <p>Balanced Working</p>
+                        <strong id="balancedWorkingCount">Loading...</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <p>Balanced Failed</p>
+                        <strong id="balancedFailedCount">Loading...</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SENSOR ANALYSIS -->
+            <section class="chart-grid">
+
+                <div class="chart-card full-width">
+                    <h2>Sensor Comparison: Working vs Failed Machines</h2>
+
+                    <div class="chart-container">
+                        <canvas id="sensorChart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- CORRELATION -->
+            <section class="chart-card" style="margin-bottom:28px;">
+
+                <h2>Sensor Correlation Matrix</h2>
+
+                <div id="correlationContainer">
+                    Loading correlation analysis...
+                </div>
+
+            </section>
+
+
+            <!-- DATASET INFORMATION -->
+            <section class="chart-card">
+
+                <h2>Dataset Information</h2>
+
+                <div class="dataset-info">
+
+                    <div>
+                        Expanded Dataset:
+                        <strong id="expandedDatasetCount">Loading...</strong>
+                    </div>
+
+                    <div>
+                        Validation Dataset:
+                        <strong id="validationDatasetCount">Loading...</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- LOAD DASHBOARD SCRIPT LAST -->
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

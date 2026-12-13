@@ -1,0 +1,12 @@
+{
+    "experiment": "Random Forest + Fuzzy Logic V2",
+    "dataset": "Original validation dataset",
+    "validation_records": 1500,
+    "failure_records": 51,
+    "rf_weight": 0.8,
+    "fuzzy_weight": 0.2,
+    "best_rf_threshold": 0.4,
+    "best_hybrid_threshold": 0.64,
+    "best_hybrid_f1": 0.7692307692307693,
+    "test_set_used": false
+}
